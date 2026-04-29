@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlashWash</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  scroll-behavior: smooth;
+}
+
+header {
+  position: fixed;
+  width: 100%;
+  background: white;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+header a {
+  text-decoration: none;
+  color: #0077cc;
+  font-weight: bold;
+}
+
+section {
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.hero {
+  background: linear-gradient(to right, #0077cc, #00c6ff);
+  color: white;
+  padding-top: 140px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 20px;
+  background: white;
+  color: #0077cc;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.card {
+  background: white;
+  margin: 10px;
+  padding: 20px;
+  border-radius: 10px;
+  display: inline-block;
+  width: 250px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+form {
+  max-width: 300px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+input, select {
+  padding: 10px;
+  margin: 10px 0;
+}
+
+button {
+  padding: 12px;
+  background: #0077cc;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#mensaje {
+  margin-top: 20px;
+  font-weight: bold;
+  color: green;
+}
+
+footer {
+  background: #222;
+  color: white;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#inicio">Inicio</a>
+  <a href="#servicios">Servicios</a>
+  <a href="#reserva">Reservar</a>
+</header>
+
+<section id="inicio" class="hero">
+  <h1>FlashWash</h1>
+  <p>Lavado de autos rápido y confiable</p>
+  <a href="#reserva" class="btn">Reservar turno</a>
+</section>
+
+<section id="servicios">
+  <h2>Servicios</h2>
+
+  <div class="card">
+    <h3>Lavado exterior</h3>
+    <p>$3000</p>
+  </div>
+
+  <div class="card">
+    <h3>Lavado completo</h3>
+    <p>$6000</p>
+  </div>
+
+  <div class="card">
+    <h3>Premium</h3>
+    <p>$9000</p>
+  </div>
+</section>
+
+<section id="reserva">
+  <h2>Reservar turno</h2>
+
+  <form onsubmit="reservar(event)">
+    <input type="text" placeholder="Tu nombre" required>
+    <input type="tel" placeholder="Teléfono" required>
+
+    <select required>
+      <option value="">Elegí servicio</option>
+      <option>Lavado exterior</option>
+      <option>Lavado completo</option>
+      <option>Premium</option>
+    </select>
+
+    <input type="date" required>
+
+    <button type="submit">Confirmar turno</button>
+  </form>
+
+  <div id="mensaje"></div>
+</section>
+
+<footer>
+  <p>FlashWash - Proyecto escolar</p>
+</footer>
+
+<script>
+function reservar(e){
+  e.preventDefault();
+  document.getElementById("mensaje").innerText =
+  "✅ Turno reservado con éxito. ¡Te esperamos!";
+}
+</script>
+
+</body>
+</html>
